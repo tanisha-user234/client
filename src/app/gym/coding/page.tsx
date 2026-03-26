@@ -2,20 +2,27 @@
 
 import { useState } from "react";
 import Editor from "@monaco-editor/react";
-import { Play, CheckCircle, RotateCcw } from "lucide-react";
+import { Play, CheckCircle, RotateCcw, AlertCircle } from "lucide-react";
+import { api } from "@/lib/api";
 
 export default function CodingRoundPage() {
-    const [code, setCode] = useState("// Write your solution here\nfunction solve() {\n  \n}");
+    const [code, setCode] = useState("// Write your solution here\nfunction solve(nums, target) {\n  \n}");
     const [output, setOutput] = useState("");
     const [isRunning, setIsRunning] = useState(false);
 
-    const handleRun = () => {
+    const handleRun = async () => {
         setIsRunning(true);
-        // Simulate code execution
-        setTimeout(() => {
+        setOutput("Running tests...");
+
+        try {
+            const result = await api.executeCode(code, "javascript");
+            setOutput(result.output);
+        } catch (error) {
+            console.error("Execution failed:", error);
+            setOutput("Error: Failed to execute code via server.");
+        } finally {
             setIsRunning(false);
-            setOutput("Test Case 1: Passed\nTest Case 2: Passed\nTest Case 3: Failed (Expected 5, Got 4)");
-        }, 1500);
+        }
     };
 
     return (
@@ -26,13 +33,16 @@ export default function CodingRoundPage() {
                     <p className="text-sm text-slate-400">Easy • 15 mins</p>
                 </div>
                 <div className="flex gap-4">
-                    <button className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 text-sm font-medium flex items-center gap-2">
+                    <button
+                        onClick={() => setCode("// Write your solution here\nfunction solve(nums, target) {\n  \n}")}
+                        className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 text-sm font-medium flex items-center gap-2"
+                    >
                         <RotateCcw size={16} /> Reset
                     </button>
                     <button
                         onClick={handleRun}
                         disabled={isRunning}
-                        className="px-6 py-2 bg-green-600 hover:bg-green-500 rounded text-white text-sm font-bold flex items-center gap-2"
+                        className={`px-6 py-2 rounded text-white text-sm font-bold flex items-center gap-2 ${isRunning ? "bg-slate-600 cursor-not-allowed" : "bg-green-600 hover:bg-green-500"}`}
                     >
                         <Play size={16} fill="currentColor" /> {isRunning ? "Running..." : "Run Code"}
                     </button>

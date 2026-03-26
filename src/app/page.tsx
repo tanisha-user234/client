@@ -6,10 +6,13 @@ import {
   Dumbbell,
   Code,
   Users,
-  BrainCircuit,
-  ArrowRight
+  ArrowRight,
+  Sparkles
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { BackgroundBeams } from "./components/ui/background-beams";
+import { MagicCard } from "./components/ui/magic-card";
+import { NeonButton } from "./components/ui/neon-button";
 
 const modules = [
   {
@@ -17,62 +20,113 @@ const modules = [
     description: "AI-powered gap analysis against your target job description.",
     icon: FileText,
     href: "/analysis",
-    color: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    iconColor: "text-blue-400",
   },
   {
     title: "Practice Gym",
     description: "Train with role-specific questions and coding challenges.",
     icon: Dumbbell,
     href: "/gym",
-    color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+    gradient: "from-violet-500/20 to-purple-500/20",
+    iconColor: "text-violet-400",
   },
   {
     title: "Technical Round",
     description: "Deep dive into your stack (React, Node, etc.).",
     icon: Code,
     href: "/gym/technical",
-    color: "bg-green-500/10 text-green-400 border-green-500/20",
+    gradient: "from-emerald-500/20 to-green-500/20",
+    iconColor: "text-emerald-400",
   },
   {
     title: "Behavioral",
     description: "Prepare for HR rounds with AI feedback.",
     icon: Users,
     href: "/gym/behavioral",
-    color: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+    gradient: "from-orange-500/20 to-amber-500/20",
+    iconColor: "text-orange-400",
+  },
+  {
+    title: "Question Bank",
+    description: "Browse a curated list of interview questions.",
+    icon: FileText,
+    href: "/practice",
+    gradient: "from-pink-500/20 to-rose-500/20",
+    iconColor: "text-pink-400",
+  },
+  {
+    title: "Learning Resources",
+    description: "Read guides and tips to ace your interview.",
+    icon: Sparkles,
+    href: "/learn",
+    gradient: "from-cyan-500/20 to-blue-500/20",
+    iconColor: "text-cyan-400",
   },
 ];
 
 export default function Dashboard() {
   return (
-    <div className="p-8 max-w-7xl mx-auto">
-      <header className="mb-12">
-        <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-          AI Interview Coach
-        </h1>
-        <p className="text-muted-foreground mt-2 text-lg">
-          Your personalized path to cracking the interview.
-        </p>
-      </header>
+    <main className="relative min-h-screen w-full overflow-x-hidden flex flex-col items-center justify-center p-4 md:p-8">
+      <BackgroundBeams />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="z-10 text-center max-w-4xl mx-auto mb-16"
+      >
+
+
+        <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white/60 mb-6 tracking-tight text-glow">
+          Master Your <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-400">Dream Interview</span>
+        </h1>
+
+        <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+          Level up your career with our intelligent coaching platform. Analyze resumes, practice coding, and perfect your behavioral answers.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link href="/analysis">
+            <NeonButton variant="primary" className="text-lg px-8 py-4">
+              Upload Resume
+            </NeonButton>
+          </Link>
+          <Link href="/gym">
+            <NeonButton variant="secondary" className="text-lg px-8 py-4">
+              Start Training
+            </NeonButton>
+          </Link>
+        </div>
+      </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl px-4 z-10">
         {modules.map((module, index) => (
-          <Link href={module.href} key={index}>
+          <Link href={module.href} key={index} className="h-full">
             <motion.div
-              whileHover={{ scale: 1.02 }}
-              className={`p-6 rounded-xl border ${module.color} backdrop-blur-sm transition-all h-full glass-card hover:bg-slate-800/50 cursor-pointer`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 + index * 0.1 }}
+              className="h-full"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div className={`p-3 rounded-lg ${module.color.split(" ")[0]} ${module.color.split(" ")[1]}`}>
-                  <module.icon size={24} />
+              <MagicCard className="hover:scale-[1.02] transition-transform duration-300">
+                <div className={`p-3 w-fit rounded-lg bg-gradient-to-br ${module.gradient} mb-4`}>
+                  <module.icon className={module.iconColor} size={24} />
                 </div>
-                <ArrowRight className="text-muted-foreground/50" size={20} />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{module.title}</h3>
-              <p className="text-muted-foreground">{module.description}</p>
+                <h3 className="text-xl font-bold text-slate-100 mb-2">{module.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed mb-4 flex-grow">
+                  {module.description}
+                </p>
+                <div className="flex items-center text-sm font-medium text-slate-300 mt-auto group">
+                  Start Module
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </div>
+              </MagicCard>
             </motion.div>
           </Link>
         ))}
       </div>
-    </div>
+    </main>
   );
 }
